@@ -2014,7 +2014,13 @@ impl TextScript {
         let mut buf = Vec::new();
         data.read_to_end(&mut buf)?;
 
-        if constants.textscript.encrypted {
+        let head = &buf[..buf.len().min(512)];
+        let looks_plain = buf.starts_with(b"#")
+            || buf.starts_with(b"\xef\xbb\xbf#")
+            || head.windows(4).any(|w| {
+                w == b"<END" || w == b"<MSG" || w == b"<PRI" || w == b"<TUR" || w == b"<WAI" || w == b"<TRA"
+            });
+        if constants.textscript.encrypted && !looks_plain {
             decrypt_tsc(&mut buf);
         }
 

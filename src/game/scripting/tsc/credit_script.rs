@@ -32,7 +32,13 @@ impl CreditScript {
         let mut buf = Vec::new();
         data.read_to_end(&mut buf)?;
 
-        if constants.textscript.encrypted {
+        let head = &buf[..buf.len().min(512)];
+        let looks_plain = head.windows(5).any(|w| {
+            matches!(w[0], b'+' | b'-' | b'!' | b'f' | b'l' | b'j')
+                && w[1..5].iter().all(|b| b.is_ascii_digit())
+        }) || head.windows(4).any(|w| w == b"    " || w == b"----")
+            || head.starts_with(b"\xef\xbb\xbf");
+        if constants.textscript.encrypted && !looks_plain {
             decrypt_tsc(&mut buf);
         }
 

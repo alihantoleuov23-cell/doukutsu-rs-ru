@@ -41,7 +41,7 @@ public class DownloadActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
         ActivityUtils.hideSystemBars(this);
 
-        basePath = getFilesDir().getAbsolutePath() + "/";
+        basePath = MainActivity.getBaseDir(this).getAbsolutePath() + "/";
 
         downloadThread = new DownloadThread();
         downloadThread.start();

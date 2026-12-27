@@ -445,7 +445,9 @@ fn get_logs_dir() -> GameResult<PathBuf> {
     #[cfg(target_os = "android")]
     {
         logs_dir =
-            PathBuf::from(sdl2::filesystem::pref_path(crate::common::ORG_NAME, crate::common::APP_NAME).unwrap());
+            std::env::current_dir().unwrap_or_else(|_| {
+            PathBuf::from(sdl2::filesystem::pref_path(crate::common::ORG_NAME, crate::common::APP_NAME).unwrap())
+        });
     }
 
     #[cfg(target_os = "horizon")]

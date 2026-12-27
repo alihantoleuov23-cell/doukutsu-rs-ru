@@ -86,7 +86,9 @@ impl FilesystemContainer {
         };
         #[cfg(target_os = "android")]
         {
-            let mut data_path = std::path::PathBuf::from(sdl2::filesystem::pref_path(crate::common::ORG_NAME, crate::common::APP_NAME).unwrap());
+            let mut data_path = std::env::current_dir().unwrap_or_else(|_| {
+                std::path::PathBuf::from(sdl2::filesystem::pref_path(crate::common::ORG_NAME, crate::common::APP_NAME).unwrap())
+            });
             let mut user_path = data_path.clone();
 
             data_path.push("data");

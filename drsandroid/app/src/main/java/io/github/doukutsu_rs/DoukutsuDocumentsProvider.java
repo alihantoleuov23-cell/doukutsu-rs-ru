@@ -61,7 +61,7 @@ public class DoukutsuDocumentsProvider extends DocumentsProvider {
 
     @Override
     public Cursor queryRoots(String[] projection) throws FileNotFoundException {
-        var file = getContext().getFilesDir();
+        var file = MainActivity.getBaseDir(getContext());
         var id = getCanonicalPath(file);
         Log.d(DoukutsuDocumentsProvider.class.getName(), "files dir location: " + id);
 
@@ -194,7 +194,7 @@ public class DoukutsuDocumentsProvider extends DocumentsProvider {
     @RequiresApi(Build.VERSION_CODES.O)
     public Path findDocumentPath(@Nullable String parentDocumentId, String childDocumentId) throws FileNotFoundException {
         if (parentDocumentId == null) {
-            parentDocumentId = getCanonicalPath(Objects.requireNonNull(getContext()).getFilesDir());
+            parentDocumentId = getCanonicalPath(MainActivity.getBaseDir(Objects.requireNonNull(getContext())));
         }
 
         var childFile = new File(childDocumentId);

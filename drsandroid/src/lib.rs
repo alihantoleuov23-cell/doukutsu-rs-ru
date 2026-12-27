@@ -55,7 +55,18 @@ fn android_main() {
 }
 
 fn drsandroid_main() {
-    let resource_dir = std::path::PathBuf::from(sdl2::filesystem::pref_path(doukutsu_rs::common::ORG_NAME, doukutsu_rs::common::APP_NAME).unwrap());
+    let ext_dir = std::path::PathBuf::from("/storage/emulated/0/doukutsu-rs");
+    let use_ext = std::fs::create_dir_all(&ext_dir).is_ok() && {
+        let probe = ext_dir.join(".write_test");
+        let ok = std::fs::write(&probe, b"").is_ok();
+        let _ = std::fs::remove_file(&probe);
+        ok
+    };
+    let resource_dir = if use_ext {
+        ext_dir
+    } else {
+        std::path::PathBuf::from(sdl2::filesystem::pref_path(doukutsu_rs::common::ORG_NAME, doukutsu_rs::common::APP_NAME).unwrap())
+    };
 
     std::env::set_current_dir(&resource_dir).unwrap();
     
