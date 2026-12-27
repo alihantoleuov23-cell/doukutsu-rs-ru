@@ -603,10 +603,14 @@ impl SharedGameState {
 
         constants.stage_encoding = locale.stage_encoding;
 
-        let font = BMFont::load(&constants.base_paths, &locale.font.path, ctx, locale.font.scale).or_else(|e| {
-            log::warn!("Failed to load font, using built-in: {}", e);
-            BMFont::load(&vec!["/".to_owned()], "builtin/builtin_font.fnt", ctx, 1.0)
-        })?;
+        let font = if locale.font.path == "builtin/builtin_font.fnt" {
+            BMFont::load(&vec!["/".to_owned()], "builtin/builtin_font.fnt", ctx, locale.font.scale)?
+        } else {
+            BMFont::load(&constants.base_paths, &locale.font.path, ctx, locale.font.scale).or_else(|e| {
+                log::warn!("Failed to load font, using built-in: {}", e);
+                BMFont::load(&vec!["/".to_owned()], "builtin/builtin_font.fnt", ctx, 1.0)
+            })?
+        };
 
         Ok(font)
     }
@@ -626,7 +630,7 @@ impl SharedGameState {
         let _ = if prev_root != self.constants.active_root.path {
             self.reload_resources(ctx).and(self.reload_mod_list(ctx))
         } else {
-            self.reload_stage_table(ctx)
+            self.reload_resources(ctx)
         };
     }
 

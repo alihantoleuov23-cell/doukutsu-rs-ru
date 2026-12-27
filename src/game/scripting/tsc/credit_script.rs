@@ -36,7 +36,15 @@ impl CreditScript {
             decrypt_tsc(&mut buf);
         }
 
-        CreditScript::compile(&buf, false, constants.textscript.encoding)
+        let encoding = if constants.textscript.encoding == crate::game::scripting::tsc::text_script::TextScriptEncoding::Win1251
+            && std::str::from_utf8(&buf).is_ok()
+        {
+            crate::game::scripting::tsc::text_script::TextScriptEncoding::UTF8
+        } else {
+            constants.textscript.encoding
+        };
+
+        CreditScript::compile(&buf, false, encoding)
     }
 }
 

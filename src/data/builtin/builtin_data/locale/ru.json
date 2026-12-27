@@ -1,0 +1,228 @@
+{
+  "name": "Русский",
+  "font": "builtin/builtin_font.fnt",
+  "font_scale": "1.0",
+  "encoding": "windows-1251",
+  "stage_encoding": "windows-1251",
+  "common": {
+    "name": "doukutsu-rs",
+    "back": "< Назад",
+    "yes": "Да",
+    "no": "Нет",
+    "on": "ВКЛ",
+    "off": "ВЫКЛ"
+  },
+  "menus": {
+    "main_menu": {
+      "start": "Начать игру",
+      "challenges": "Испытания",
+      "options": "Настройки",
+      "editor": "Редактор",
+      "jukebox": "Музыка",
+      "quit": "Выход"
+    },
+    "pause_menu": {
+      "resume": "Продолжить",
+      "retry": "Заново",
+      "options": "Настройки",
+      "title": "В меню",
+      "title_confirm": "В меню?",
+      "quit": "Выход",
+      "quit_confirm": "Выйти?",
+      "add_player2": "Добавить игрока 2",
+      "drop_player2": "Убрать игрока 2"
+    },
+    "save_menu": {
+      "new": "Новое сохр.",
+      "delete_info": "Вправо - удалить",
+      "delete_confirm": "Удалить?",
+      "invalid_save": "Неверн. сохр."
+    },
+    "difficulty_menu": {
+      "title": "Выбор сложности",
+      "easy": "Лёгкий",
+      "normal": "Обычный",
+      "hard": "Сложный",
+      "difficulty_name": "Сложность: {difficulty}",
+      "unknown": "(неизвестно)"
+    },
+    "coop_menu": {
+      "title": "Количество игроков",
+      "one": "Один игрок",
+      "two": "Два игрока"
+    },
+    "skin_menu": {
+      "title": "Облик игрока 2",
+      "label": "Облик:"
+    },
+    "challenge_menu": {
+      "start": "Старт",
+      "no_replay": "Нет повтора",
+      "replay_best": "Лучший повтор",
+      "replay_last": "Последний повтор",
+      "delete_replay": "Удалить лучший повтор"
+    },
+    "challenges_menu": {
+      "empty_mod_name": "Без названия",
+      "empty_mod_description": "Нет описания"
+    },
+    "options_menu": {
+      "graphics": "Графика...",
+      "graphics_menu": {
+        "window_mode": {
+          "entry": "Режим экрана:",
+          "windowed": "Оконный",
+          "fullscreen": "Полный экран"
+        },
+        "lighting_effects": "Эффекты света:",
+        "weapon_light_cone": "Свет от оружия:",
+        "screen_shake": {
+          "entry": "Тряска экрана:",
+          "full": "1x",
+          "half": "0.5x",
+          "off": "Выкл"
+        },
+        "motion_interpolation": "Плавное движение:",
+        "subpixel_scrolling": "Субпикс. скролл:",
+        "original_textures": "Ориг. текстуры:",
+        "seasonal_textures": "Сезон. текстуры:",
+        "renderer": "Рендерер:",
+        "vsync_mode": {
+          "entry": "V-Sync:",
+          "uncapped": "Без лимита",
+          "uncapped_desc": "V-Sync выключен.",
+          "vsync": "Включено",
+          "vsync_desc": "V-Sync включен.",
+          "vrr_1x": "G-/FreeSync - 1x",
+          "vrr_1x_desc": "1 обновление экрана на тик игры.",
+          "vrr_auto": "G-/FreeSync - Авто",
+          "vrr_auto_desc": "Автовыбор множителя обновлений."
+        },
+        "aspect_ratio": {
+          "entry": "Соотнош. сторон:",
+          "default": "По умолч.",
+          "unrestricted": "Свободное",
+          "stretch": "Растянуть"
+        },
+        "scaling_mode": {
+          "entry": "Масштаб:",
+          "integer": "Целочисл.",
+          "scaled": "Растянут."
+        },
+        "inset_mode": {
+          "entry": "Вырезы экрана:",
+          "fill_screen": "Заполнить",
+          "fit_safe_area": "Безопасн. зона"
+        }
+      },
+      "sound": "Звук...",
+      "sound_menu": {
+        "music_volume": "Громкость музыки",
+        "effects_volume": "Громкость эффектов",
+        "bgm_interpolation": {
+          "entry": "Интерполяция BGM:",
+          "linear": "Линейная",
+          "linear_desc": "Быстро, как на Vista+",
+          "cosine": "Косинус",
+          "cosine_desc": "Косинусная интерполяция",
+          "cubic": "Кубическая",
+          "cubic_desc": "Кубическая интерполяция",
+          "linear_lp": "Линейная+LP",
+          "linear_lp_desc": "Медленно, как на XP",
+          "nearest": "Ближайшая",
+          "nearest_desc": "Самая быстрая, низкое качество"
+        },
+        "soundtrack": "Саундтрек: {soundtrack}"
+      },
+      "controls": "Управление...",
+      "controls_menu": {
+        "display_touch_controls": "Сенсорное управление:"
+      },
+      "language": "Язык...",
+      "language_menu": {
+        "warnings": {
+          "different_type": "{icon} - другой тип файлов данных (сохранения могут быть несовместимы)",
+          "no_data": "{icon} - папка ru не найдена (переведено только меню)"
+        }
+      },
+      "behavior": "Поведение...",
+      "behavior_menu": {
+        "game_timing": {
+          "entry": "Тайминг игры:",
+          "50tps": "50tps (freeware)",
+          "60tps": "60tps (CS+)"
+        },
+        "pause_on_focus_loss": "Пауза в фоне:",
+        "cutscene_skip_method": {
+          "entry": "Пропуск катсцен:",
+          "hold": "Удерживать",
+          "fastforward": "Ускорение",
+          "auto": "Авто"
+        },
+        "discord_rpc": "Discord Rich Presence:",
+        "allow_strafe": "Разрешить стрейф:",
+        "hud_shock_off": "Без мигания HUD:"
+      },
+      "links": "Ссылки...",
+      "advanced": "Дополнительно...",
+      "advanced_menu": {
+        "open_user_data": "Папка пользователя",
+        "open_game_data": "Папка данных игры",
+        "make_portable": "Портативный режим"
+      },
+      "portable_menu": {
+        "explanation": "Создаст локальную папку и скопирует туда настройки и сохранения.",
+        "restart_question": "Перезагрузить игру?",
+        "restart": "Сохранить и в меню",
+        "cancel": "Отмена"
+      }
+    },
+    "controls_menu": {
+      "select_player": {
+        "entry": "Выбор игрока:",
+        "player_1": "Игрок 1",
+        "player_2": "Игрок 2"
+      },
+      "controller": {
+        "entry": "Контроллер...",
+        "keyboard": "Клавиатура",
+        "touch_controls_or_keyboard": "Сенсор/Клавиатура"
+      },
+      "rebind": "Переназначить...",
+      "rebind_menu": {
+        "up": "Вверх",
+        "down": "Вниз",
+        "left": "Влево",
+        "right": "Вправо",
+        "jump": "Прыжок",
+        "shoot": "Стрельба",
+        "prev_weapon": "Пред. оружие",
+        "next_weapon": "След. оружие",
+        "inventory": "Инвентарь",
+        "map": "Карта",
+        "skip": "Пропуск",
+        "strafe": "Стрейф",
+        "menu_ok": "Выбор/Подтв.",
+        "menu_back": "Назад/Отмена"
+      },
+      "rebind_confirm_menu": {
+        "title": "Нажмите кнопку для \"{control}\"",
+        "cancel": "(Esc для отмены)",
+        "cancel_touch": "(Esc или касание для отмены)"
+      },
+      "rumble": "Вибрация:",
+      "reset_confirm": "Сбросить...",
+      "reset_confirm_menu_title": "Сбросить управление?"
+    }
+  },
+  "soundtrack": {
+    "organya": "Organya",
+    "remastered": "Remastered",
+    "new": "New",
+    "famitracks": "Famitracks",
+    "ridiculon": "Ridiculon"
+  },
+  "game": {
+    "cutscene_skip": "Удерживайте {key}, чтобы пропустить"
+  }
+}

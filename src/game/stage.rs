@@ -227,6 +227,11 @@ fn zero_index(s: &[u8]) -> usize {
 
 fn from_encoding(s: &[u8], encoding: Option<TextScriptEncoding>) -> String {
     if let Some(encoding) = encoding {
+        let encoding = if encoding == TextScriptEncoding::Win1251 && from_utf8(s).is_ok() {
+            TextScriptEncoding::UTF8
+        } else {
+            encoding
+        };
         let encoding: &encoding_rs::Encoding = encoding.into();
         return encoding.decode_without_bom_handling(s).0.into_owned();
     }
@@ -240,6 +245,11 @@ fn from_shift_jis(s: &[u8]) -> String {
 
 fn from_csplus_stagetbl(s: &[u8], is_switch: bool, encoding: Option<TextScriptEncoding>) -> String {
     if let Some(encoding) = encoding {
+        let encoding = if encoding == TextScriptEncoding::Win1251 && from_utf8(s).is_ok() {
+            TextScriptEncoding::UTF8
+        } else {
+            encoding
+        };
         let encoding: &encoding_rs::Encoding = encoding.into();
         return encoding.decode_without_bom_handling(s).0.into_owned();
     }

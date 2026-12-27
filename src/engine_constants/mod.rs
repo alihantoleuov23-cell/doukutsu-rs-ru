@@ -2109,6 +2109,10 @@ impl EngineConstants {
                 parts.next().unwrap().to_string()
             };
 
+            if self.locales.iter().any(|l| l.code == locale_code) {
+                continue;
+            }
+
             let mut locale = Locale::new(ctx, &self.base_paths, &locale_code);
 
             // Roots that support locales may have their own default locale, which differs from English

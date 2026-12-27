@@ -2018,7 +2018,13 @@ impl TextScript {
             decrypt_tsc(&mut buf);
         }
 
-        TextScript::compile(&buf, false, constants.textscript.encoding)
+        let encoding = if constants.textscript.encoding == TextScriptEncoding::Win1251 && std::str::from_utf8(&buf).is_ok() {
+            TextScriptEncoding::UTF8
+        } else {
+            constants.textscript.encoding
+        };
+
+        TextScript::compile(&buf, false, encoding)
     }
 
     pub fn get_event_ids(&self) -> Vec<u16> {
