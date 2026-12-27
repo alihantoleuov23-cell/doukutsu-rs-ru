@@ -192,7 +192,6 @@ impl BuiltinFS {
                                     FSNode::File("en.json", include_bytes!("builtin/builtin_data/locale/en.json")),
                                     FSNode::File("jp.json", include_bytes!("builtin/builtin_data/locale/jp.json")),
                                     FSNode::File("ru.json", include_bytes!("builtin/builtin_data/locale/ru.json")),
-                                    FSNode::File("ru.json", include_bytes!("builtin/builtin_data/locale/ru.json")),
                                 ],
                             ),
                         ],
