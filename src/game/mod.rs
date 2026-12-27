@@ -336,7 +336,7 @@ impl Game {
             let state_ref = self.state.get_mut();
 
             scene.draw(state_ref, ctx)?;
-            if state_ref.settings.touch_controls && state_ref.settings.display_touch_controls {
+            if !cfg!(target_os = "android") && state_ref.settings.touch_controls && state_ref.settings.display_touch_controls {
                 state_ref.touch_controls.draw(
                     state_ref.canvas_size,
                     state_ref.scale,

@@ -6,16 +6,20 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Build;
+import android.os.Bundle;
 import android.provider.DocumentsContract;
 import android.view.DisplayCutout;
+import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
-import java.util.Arrays;
 import java.io.File;
+import java.util.Arrays;
 
 public class GameActivity extends org.libsdl.app.SDLActivity {
     private int[] displayInsets = new int[]{0, 0, 0, 0};
+    private TouchControlsView touchOverlay;
 
     @Override
     protected String[] getLibraries() {
@@ -23,6 +27,27 @@ public class GameActivity extends org.libsdl.app.SDLActivity {
             "SDL2",
             "drsandroid"
         };
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        touchOverlay = new TouchControlsView(this);
+        addContentView(
+            touchOverlay,
+            new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        );
+    }
+
+    @Override
+    protected void onPause() {
+        if (touchOverlay != null) {
+            touchOverlay.releaseAll();
+        }
+        super.onPause();
     }
 
     @Override
@@ -39,30 +64,29 @@ public class GameActivity extends org.libsdl.app.SDLActivity {
 
     private void updateCutouts() {
         Arrays.fill(this.displayInsets, 0);
-
         WindowInsets insets = getWindow().getDecorView().getRootWindowInsets();
         if (insets != null) {
             this.displayInsets[0] = Math.max(this.displayInsets[0], insets.getStableInsetLeft());
             this.displayInsets[1] = Math.max(this.displayInsets[1], insets.getStableInsetTop());
             this.displayInsets[2] = Math.max(this.displayInsets[2], insets.getStableInsetRight());
             this.displayInsets[3] = Math.max(this.displayInsets[3], insets.getStableInsetBottom());
-        }
 
-        if (SDK_INT >= Build.VERSION_CODES.P) {
-            DisplayCutout cutout = insets.getDisplayCutout();
-            if (cutout != null) {
-                this.displayInsets[0] = Math.max(this.displayInsets[0], cutout.getSafeInsetLeft());
-                this.displayInsets[1] = Math.max(this.displayInsets[0], cutout.getSafeInsetTop());
-                this.displayInsets[2] = Math.max(this.displayInsets[0], cutout.getSafeInsetRight());
-                this.displayInsets[3] = Math.max(this.displayInsets[0], cutout.getSafeInsetBottom());
+            if (SDK_INT >= Build.VERSION_CODES.P) {
+                DisplayCutout cutout = insets.getDisplayCutout();
+                if (cutout != null) {
+                    this.displayInsets[0] = Math.max(this.displayInsets[0], cutout.getSafeInsetLeft());
+                    this.displayInsets[1] = Math.max(this.displayInsets[1], cutout.getSafeInsetTop());
+                    this.displayInsets[2] = Math.max(this.displayInsets[2], cutout.getSafeInsetRight());
+                    this.displayInsets[3] = Math.max(this.displayInsets[3], cutout.getSafeInsetBottom());
+                }
             }
         }
     }
 
     public void openDir(String path) {
         var uri = DocumentsContract.buildDocumentUri(BuildConfig.DOCUMENTS_AUTHORITY, path);
-
         var file = new File(path);
+
         if (!file.isDirectory()) {
             Toast.makeText(getApplicationContext(), R.string.dir_not_found, Toast.LENGTH_LONG).show();
             return;
