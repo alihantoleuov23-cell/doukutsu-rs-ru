@@ -241,7 +241,27 @@ impl BMFont {
             full_path.file_stem().ok_or_else(|| ResourceLoadError("Cannot extract the file stem.".to_owned()))?;
         let stem = full_path.parent().unwrap_or(&full_path).join(desc_stem);
 
-        let font = BMFontMetadata::load_from(filesystem::open_find(ctx, roots, &full_path)?)?;
+        let mut font = BMFontMetadata::load_from(filesystem::open_find(ctx, roots, &full_path)?)?;
+
+        if desc_path == "builtin/builtin_font.fnt" {
+            for (ch, glyph) in font.chars.iter_mut() {
+                if ('\u{0400}'..='\u{04FF}').contains(ch) && glyph.x_advance >= 11 {
+                    glyph.x_offset = 0;
+                    glyph.x_advance = (glyph.width as i16 + 1).max(6).min(11);
+                }
+            }
+            for (missing, fallback) in [('\u{2014}', '-'), ('\u{2013}', '-'), ('\u{00AB}', '"'), ('\u{00BB}', '"')] {
+                if !font.chars.contains_key(&missing) {
+                    if let Some(g) = font.chars.get(&fallback) {
+                        font.chars.insert(missing, BMChar {
+                            x: g.x, y: g.y, width: g.width, height: g.height,
+                            x_offset: g.x_offset, y_offset: g.y_offset,
+                            x_advance: g.x_advance, page: g.page, channel: g.channel,
+                        });
+                    }
+                }
+            }
+        }
         let mut pages = Vec::new();
 
         let (zeros, _, _) = FILE_TYPES

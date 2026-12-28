@@ -233,14 +233,33 @@ impl GameEntity<()> for TextBoxes {
         );
 
         graphics::set_clip_rect(ctx, Some(clip_rect))?;
-        for (idx, line) in lines.iter().enumerate() {
-            if !line.is_empty() {
-                let symbols = Symbols { symbols: &state.textscript_vm.substitution_rect_map, texture: "TextBox" };
-
+        let avail_w = 244.0 - text_offset - 28.0;
+        let base_scale = if state.settings.locale == "ru" { 0.76 } else { 1.0 };
+        let max_line_w = lines
+            .iter()
+            .map(|l| {
                 state
                     .font
                     .builder()
-                    .position(left_pos + text_offset + 14.0, top_pos + 10.0 + idx as f32 * 16.0 - y_offset)
+                    .with_symbols(Some(Symbols { symbols: &state.textscript_vm.substitution_rect_map, texture: "" }))
+                    .compute_width_iter(l.iter().copied())
+            })
+            .fold(0.0f32, f32::max);
+        let text_scale = if max_line_w * base_scale > avail_w && max_line_w > 0.0 {
+            (avail_w / max_line_w).max(0.5)
+        } else {
+            base_scale
+        };
+        let v_pad = (state.font.line_height() * (1.0 - text_scale)) * 0.5;
+
+        for (idx, line) in lines.iter().enumerate() {
+            if !line.is_empty() {
+                let symbols = Symbols { symbols: &state.textscript_vm.substitution_rect_map, texture: "TextBox" };
+                state
+                    .font
+                    .builder()
+                    .position(left_pos + text_offset + 14.0, top_pos + 10.0 + idx as f32 * 16.0 - y_offset + v_pad)
+                    .scale(text_scale)
                     .shadow(state.constants.textscript.text_shadow)
                     .with_symbols(Some(symbols))
                     .draw_iter(line.iter().copied(), ctx, &state.constants, &mut state.texture_set)?;
@@ -256,15 +275,9 @@ impl GameEntity<()> for TextBoxes {
                     .with_symbols(Some(Symbols { symbols: &state.textscript_vm.substitution_rect_map, texture: "" }));
 
                 let (mut x, y) = match state.textscript_vm.current_line {
-                    TextScriptLine::Line1 => {
-                        (builder.compute_width_iter(state.textscript_vm.line_1.iter().copied()), top_pos + 10.0)
-                    }
-                    TextScriptLine::Line2 => {
-                        (builder.compute_width_iter(state.textscript_vm.line_2.iter().copied()), top_pos + 10.0 + 16.0)
-                    }
-                    TextScriptLine::Line3 => {
-                        (builder.compute_width_iter(state.textscript_vm.line_3.iter().copied()), top_pos + 10.0 + 32.0)
-                    }
+                    TextScriptLine::Line1 => (builder.compute_width_iter(state.textscript_vm.line_1.iter().copied()) * text_scale, top_pos + 10.0 + v_pad),
+                    TextScriptLine::Line2 => (builder.compute_width_iter(state.textscript_vm.line_2.iter().copied()) * text_scale, top_pos + 10.0 + 16.0 + v_pad),
+                    TextScriptLine::Line3 => (builder.compute_width_iter(state.textscript_vm.line_3.iter().copied()) * text_scale, top_pos + 10.0 + 32.0 + v_pad),
                 };
                 x += left_pos + text_offset + 14.0;
 
@@ -273,8 +286,8 @@ impl GameEntity<()> for TextBoxes {
                     Rect::new_size(
                         (x * state.scale) as isize,
                         (y * state.scale) as isize,
-                        (5.0 * state.scale) as isize,
-                        (state.font.line_height() * state.scale) as isize,
+                        (5.0 * text_scale * state.scale) as isize,
+                        (state.font.line_height() * text_scale * state.scale) as isize,
                     ),
                     Color::from_rgb(255, 255, 255),
                 )?;
